@@ -15,7 +15,7 @@ app . use ( express . json ());
 app . get ( '/' , ( req , res ) => { const { 'hub.mode' : mode , 'hub.challenge' : challenge , 'hub.verify_token' : token } = req . query ;   
        
 
-  si ( mode === 'subscribe' && jeton === verifyToken ) { 
+  if ( mode === 'subscribe' && jeton === verifyToken ) { 
     console . log ( 'WEBHOOK VÉRIFIÉ' ); 
     res . status ( 200 ). send ( challenge ); } sinon { 
     res . status ( 403 ). end (); } });    
